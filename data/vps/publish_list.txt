@@ -7,8 +7,9 @@
 # 書式: 1行1パス（リポジトリルート相対）。# 以降はコメント。空行OK。
 # 注意: 週次成果物(heatmap_v14.html / weekly_waves.json)はここに書かない
 #       （hourly_sync が自分で追加する。run_daily_calendar の管轄外のため）。
+# ⚠️ ここは Mac が push する物だけ。VPSが書く物（mt5_data/daily/・②・docs/d1_env.json）は載せない。
 # ============================================================
 docs/trades_calendar.html
 docs/signals_calendar.html
 docs/daily_calendar_v3.html
-docs/d1_env.json
+# docs/d1_env.json  ← 2026-12-04 VPS移管（vps_data_pool_push.sh が生成→push）。Macは載せない＝二重書き防止

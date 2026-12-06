@@ -61,7 +61,7 @@ if [ ${#PUBLISH_FILES_DAILY[@]} -eq 0 ]; then
     "docs/trades_calendar.html"
     "docs/signals_calendar.html"
     "docs/daily_calendar_v3.html"
-    "docs/d1_env.json"
+    # docs/d1_env.json は 2026-12-04 VPS移管（Macは受信のみ・publishしない）
   )
 fi
 

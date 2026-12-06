@@ -110,19 +110,13 @@ if [ -f "$V3_HTML" ]; then
 fi
 echo ""
 
-# ── Step 2.55: D1環境札 JSON 生成 (docs/d1_env.json) ───────
-# Scriptable d1_env_widget 用（SPEC: data/scriptable/SPEC_d1_env_widget_v1.md §2/§3）
-# 入力 = daily/daily_aggregate.csv（VPS正本・読み取りのみ）。
-# 生成失敗してもカレンダー3枚のpublishは止めない（前回JSONのまま継続）。
-echo "▶ Step 2.55: D1環境札 JSON 生成 (generate_d1_env_json.py)"
-if python3 scripts/generate_d1_env_json.py; then
-  :
-else
-  echo "  ⚠️ d1_env.json 生成失敗 — 前回JSONのまま publish 継続"
-fi
-echo ""
+# ── Step 2.55: D1環境札 JSON — 2026-12-04 VPSへ移管（Macは生成しない）──
+# docs/d1_env.json は VPS の vps_data_pool_push.sh が毎時生成→push する（④・③と同じ住み分け）。
+# Macは git pull で受信するだけ。ここで生成すると二重書き→rebase衝突で動脈停止の原因になる。
+#   ※ generate_d1_env_json.py は書き手ガード付き（Macで素で叩くと書かずに rc=3）。
+#   設計: data/vps/D1ENV_VPS_MIGRATION_RUNBOOK.md
 
-# ── Step 2.6: 自動 publish (docs/ のカレンダー3枚 + d1_env.json) ─
+# ── Step 2.6: 自動 publish (docs/ のカレンダー3枚。d1_env.json はVPS管轄) ─
 # 失敗 (オフライン等) してもパイプラインは止めない
 # 正本 = data/vps/publish_list.txt（案D 2026-07-21: hourly_sync と共有・二重管理閉鎖）。
 # 存在するファイルだけ採用（未生成物が git add を道連れにしない従来ガードを一般化）。
@@ -138,7 +132,6 @@ fi
 # リスト欠損/空のフォールバック（publishを止めない）
 if [ -z "$PUBLISH_FILES" ]; then
   PUBLISH_FILES="docs/trades_calendar.html docs/signals_calendar.html docs/daily_calendar_v3.html"
-  [ -f docs/d1_env.json ] && PUBLISH_FILES="$PUBLISH_FILES docs/d1_env.json"
 fi
 if [ "$DO_PUBLISH" = true ] && [ -f docs/trades_calendar.html ]; then
   if ! git diff --quiet -- $PUBLISH_FILES 2>/dev/null \

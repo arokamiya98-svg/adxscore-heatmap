@@ -40,10 +40,28 @@ DXY環境札ブロック（SPEC: data/scriptable/SPEC_dxy_env_card_v1.md §4・2
      （2026-07-08 発火, d1_cross_bars=21, cross_dir=BU）と一致。
   ・動脈原則 — データ増加が常態のため固定件数 assert は置かない。
   ・ラベル分類は表示値（丸め後）で行い、数値とラベルの見た目矛盾を防ぐ。
+
+VPS移管メモ（2026-12-04 ブン）:
+  生成主体を Mac(run_daily_calendar Step2.55) → VPS(vps_data_pool_push.sh) へ移管。
+  Windows + Git Bash でも同一出力になるよう以下を固定:
+  ・書込は一時ファイル→os.replace の原子的置換（途中死で壊れたJSONを残さない）
+  ・改行は LF 固定（newline="\n"・CRLF化で全行diffを出さない）
+  ・stdout/stderr は UTF-8 に再設定（cp932/cp1252 コンソールで絵文字printが
+    UnicodeEncodeError → 非0終了、を防ぐ）
+  ・generated_at 以外が前回と同一なら書き込まない（VPSの "no change → skip"
+    を generated_at だけの差分で潰さない＝無駄commit防止）。widget は
+    generated_at を参照しない（鮮度は updated / dxy.date で判定）。
+  ・--out PATH でテスト用の出力先差し替え可（既定 docs/d1_env.json）。
+  ・書き手ガード: 既定出力（docs/d1_env.json）へは環境変数 D1ENV_WRITER=vps
+    （vps_data_pool_push.sh が付与）か --force の時だけ書く。Macで素で叩くと
+    書かずに rc=3 で止まる（Macが書く→VPSと二重書き→rebase衝突で②③の動脈ごと
+    停止、を構造的に防ぐ）。Macで中身を見たい時は --out で別パスへ。
 """
 
+import argparse
 import csv
 import json
+import os
 import sys
 from datetime import datetime
 from pathlib import Path
@@ -163,7 +181,49 @@ def atr_cross_days(ratios):
     return CROSS_DAYS_CAP
 
 
+def same_payload(path, out):
+    """既存JSONと generated_at 以外が同一なら True（読めない/無い → False）。"""
+    try:
+        with open(path, encoding="utf-8") as f:
+            prev = json.load(f)
+    except (OSError, ValueError):
+        return False
+    a = {k: v for k, v in prev.items() if k != "generated_at"}
+    b = {k: v for k, v in out.items() if k != "generated_at"}
+    return a == b
+
+
+def write_atomic(path, out):
+    """一時ファイルへ書いてから os.replace（LF固定・UTF-8）。"""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_name(path.name + ".tmp")
+    with open(tmp, "w", encoding="utf-8", newline="\n") as f:
+        json.dump(out, f, ensure_ascii=False, indent=2)
+        f.write("\n")
+    os.replace(tmp, path)
+
+
 def main():
+    for stream in (sys.stdout, sys.stderr):
+        try:
+            stream.reconfigure(encoding="utf-8", errors="replace")
+        except (AttributeError, ValueError):
+            pass
+
+    ap = argparse.ArgumentParser(description="D1環境札 d1_env.json 生成")
+    ap.add_argument("--out", type=Path, default=OUT_JSON,
+                    help="出力先（既定 docs/d1_env.json・テスト時に差し替え）")
+    ap.add_argument("--force", action="store_true",
+                    help="書き手ガードを無視して既定出力へ書く（緊急時のみ・VPS停止時の手動代行等）")
+    args = ap.parse_args()
+    out_path = args.out
+
+    if (out_path.resolve() == OUT_JSON.resolve()
+            and os.environ.get("D1ENV_WRITER") != "vps" and not args.force):
+        print("⛔ docs/d1_env.json の書き手は VPS（vps_data_pool_push.sh）です。", file=sys.stderr)
+        print("   Macで確認するなら --out <別パス>、緊急代行なら --force（push前に要相談）。", file=sys.stderr)
+        return 3
+
     if not DAILY_AGG.exists():
         print(f"❌ 入力が見つかりません: {DAILY_AGG}", file=sys.stderr)
         print("   git pull --rebase origin main で VPS プールを受信してください。", file=sys.stderr)
@@ -210,14 +270,20 @@ def main():
     if dxy is not None:
         out["dxy"] = dxy
 
-    OUT_JSON.parent.mkdir(parents=True, exist_ok=True)
-    with open(OUT_JSON, "w", encoding="utf-8") as f:
-        json.dump(out, f, ensure_ascii=False, indent=2)
-        f.write("\n")
+    out_path = out_path.resolve()
+    if same_payload(out_path, out):
+        print(f"  🏷  d1_env.json: 内容変化なし（generated_at以外同一）→ 書込スキップ {out['updated']}")
+        return 0
 
+    write_atomic(out_path, out)
+
+    try:
+        shown = out_path.relative_to(ROOT)
+    except ValueError:
+        shown = out_path
     print(f"  🏷  d1_env.json: {out['updated']} {out['adx_state']} ADX{out['adx22']} "
           f"DI{out['di_spread']:+.1f}({out['spread_label']}) "
-          f"ATR {out['atr_cross_dir']} {out['atr_cross_days']}日 → {OUT_JSON.relative_to(ROOT)}")
+          f"ATR {out['atr_cross_dir']} {out['atr_cross_days']}日 → {shown}")
     if dxy is not None:
         print(f"  💵 dxy: {dxy['date']} {dxy['di_dir']} ADX{dxy['adx56']} "
               f"DI{dxy['di_spread']:+.1f}({dxy['depth_label']})")
