@@ -1,28 +1,28 @@
 {
   "updated": "2026-12-10",
-  "generated_at": "2026-12-10 06:00",
-  "adx22": 17.1,
+  "generated_at": "2026-12-10 07:00",
+  "adx22": 17.0,
   "adx_state": "RANGE",
-  "di_plus": 17.8,
-  "di_minus": 21.3,
-  "di_spread": -3.5,
+  "di_plus": 21.2,
+  "di_minus": 18.4,
+  "di_spread": 2.8,
   "spread_range_5d": {
-    "min": -3.5,
-    "max": -0.6
+    "min": -1.7,
+    "max": 2.8
   },
   "spread_label": "拮抗",
-  "atr_ratio": 1.09,
+  "atr_ratio": 1.1,
   "atr_cross_dir": "UP",
   "atr_cross_days": 22,
   "dxy": {
     "date": "2026-12-10",
-    "adx56": 8.2,
-    "di_spread": 6.2,
+    "adx56": 8.6,
+    "di_spread": 6.0,
     "di_dir": "USD_UP",
     "depth_label": "優勢",
     "spread_range_5d": {
       "min": -2.8,
-      "max": 6.2
+      "max": 6.0
     }
   }
 }
