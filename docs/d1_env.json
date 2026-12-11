@@ -1,6 +1,6 @@
 {
   "updated": "2026-12-11",
-  "generated_at": "2026-12-11 15:00",
+  "generated_at": "2026-12-11 16:00",
   "adx22": 15.3,
   "adx_state": "RANGE",
   "di_plus": 17.7,
@@ -17,9 +17,9 @@
   "dxy": {
     "date": "2026-12-11",
     "adx56": 25.1,
-    "di_spread": 12.8,
+    "di_spread": 9.4,
     "di_dir": "USD_UP",
-    "depth_label": "一方通行",
+    "depth_label": "優勢",
     "spread_range_5d": {
       "min": -2.8,
       "max": 13.3
