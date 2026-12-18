@@ -1,11 +1,11 @@
 {
   "updated": "2026-12-18",
-  "generated_at": "2026-12-19 00:00",
-  "adx22": 17.6,
+  "generated_at": "2026-12-19 01:00",
+  "adx22": 17.7,
   "adx_state": "RANGE",
   "di_plus": 12.5,
-  "di_minus": 21.8,
-  "di_spread": -9.3,
+  "di_minus": 22.3,
+  "di_spread": -9.8,
   "spread_range_5d": {
     "min": -10.8,
     "max": -7.3
@@ -16,12 +16,12 @@
   "atr_cross_days": 28,
   "dxy": {
     "date": "2026-12-18",
-    "adx56": 19.7,
-    "di_spread": -0.9,
-    "di_dir": "USD_DN",
-    "depth_label": "拮抗",
+    "adx56": 19.2,
+    "di_spread": 2.0,
+    "di_dir": "USD_UP",
+    "depth_label": "揺らぎ",
     "spread_range_5d": {
-      "min": -0.9,
+      "min": 1.2,
       "max": 15.8
     }
   }
