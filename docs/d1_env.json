@@ -1,6 +1,6 @@
 {
   "updated": "2026-12-23",
-  "generated_at": "2026-12-23 11:00",
+  "generated_at": "2026-12-23 12:00",
   "adx22": 25.2,
   "adx_state": "BEAR",
   "di_plus": 8.7,
@@ -16,13 +16,13 @@
   "atr_cross_days": 2,
   "dxy": {
     "date": "2026-12-23",
-    "adx56": 5.2,
-    "di_spread": -0.3,
-    "di_dir": "USD_DN",
-    "depth_label": "拮抗",
+    "adx56": 5.3,
+    "di_spread": 2.2,
+    "di_dir": "USD_UP",
+    "depth_label": "揺らぎ",
     "spread_range_5d": {
       "min": -1.7,
-      "max": 2.0
+      "max": 2.2
     }
   }
 }
