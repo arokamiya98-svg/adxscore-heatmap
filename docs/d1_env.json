@@ -1,23 +1,23 @@
 {
   "updated": "2026-12-24",
-  "generated_at": "2026-12-24 14:00",
-  "adx22": 26.1,
+  "generated_at": "2026-12-24 15:00",
+  "adx22": 25.7,
   "adx_state": "BEAR",
-  "di_plus": 10.9,
+  "di_plus": 12.1,
   "di_minus": 23.4,
-  "di_spread": -12.4,
+  "di_spread": -11.3,
   "spread_range_5d": {
     "min": -18.5,
     "max": -9.8
   },
   "spread_label": "優勢",
-  "atr_ratio": 0.94,
+  "atr_ratio": 0.95,
   "atr_cross_dir": "DOWN",
   "atr_cross_days": 3,
   "dxy": {
     "date": "2026-12-24",
-    "adx56": 14.3,
-    "di_spread": 2.0,
+    "adx56": 14.2,
+    "di_spread": 2.9,
     "di_dir": "USD_UP",
     "depth_label": "揺らぎ",
     "spread_range_5d": {
