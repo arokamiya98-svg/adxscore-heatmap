@@ -1,6 +1,6 @@
 {
   "updated": "2026-12-29",
-  "generated_at": "2026-12-29 16:00",
+  "generated_at": "2026-12-29 17:00",
   "adx22": 27.8,
   "adx_state": "BEAR",
   "di_plus": 10.1,
@@ -16,8 +16,8 @@
   "atr_cross_days": 6,
   "dxy": {
     "date": "2026-12-29",
-    "adx56": 8.2,
-    "di_spread": -0.7,
+    "adx56": 8.0,
+    "di_spread": -0.5,
     "di_dir": "USD_DN",
     "depth_label": "拮抗",
     "spread_range_5d": {
