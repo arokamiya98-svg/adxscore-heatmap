@@ -1,13 +1,13 @@
 {
   "updated": "2026-12-30",
-  "generated_at": "2026-12-30 05:00",
+  "generated_at": "2026-12-30 06:00",
   "adx22": 28.4,
   "adx_state": "BEAR",
   "di_plus": 10.1,
-  "di_minus": 27.3,
-  "di_spread": -17.2,
+  "di_minus": 27.4,
+  "di_spread": -17.3,
   "spread_range_5d": {
-    "min": -17.2,
+    "min": -17.3,
     "max": -10.1
   },
   "spread_label": "一方通行",
@@ -16,13 +16,13 @@
   "atr_cross_days": 7,
   "dxy": {
     "date": "2026-12-30",
-    "adx56": 7.6,
-    "di_spread": 6.3,
+    "adx56": 8.0,
+    "di_spread": 7.1,
     "di_dir": "USD_UP",
     "depth_label": "優勢",
     "spread_range_5d": {
       "min": -5.1,
-      "max": 6.3
+      "max": 7.1
     }
   }
 }
